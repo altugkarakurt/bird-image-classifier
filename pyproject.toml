@@ -1,0 +1,22 @@
+[project]
+name = "bird-image-classifier"
+version = "0.1.0"
+description = "A classifier for bird images using convolutional neural networks. Currently only supports the most common 5 Corvidae species in North America."
+readme = "README.md"
+authors = [
+    { name = "altugkarakurt", email = "altugkarakurt@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "torch>=2.16.0",
+    "torchvision>=0.29.2",
+]
+
+[project.scripts]
+bird-image-classifier = "bird_image_classifier.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
