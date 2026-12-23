@@ -10,6 +10,7 @@ requires-python = ">=3.15"
 dependencies = [
     "numpy>=2.5.5",
     "pandas>=3.1.2",
+    "pillow>=13.0.0",
     "torch>=2.16.0",
     "torchvision>=0.29.2",
 ]
@@ -17,13 +18,8 @@ dependencies = [
 [project.scripts]
 bird-image-classifier = "bird_image_classifier.__main__:main"
 
-[project.optional-dependencies]
-scripts = [
-    "pillow>=13.0.0",
-]
-
 [build-system]
-requires = ["uv_build>=0.13.10,<0.14.0"]
+requires = ["uv_build>=0.14.0,<0.15"]
 build-backend = "uv_build"
 
 [dependency-groups]
