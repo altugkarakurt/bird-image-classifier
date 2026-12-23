@@ -10,8 +10,8 @@ from PIL import Image
 """--------------------------------------------------------------------
     PARAMETERS
 --------------------------------------------------------------------"""
-ROOT_DIR = Path("../data")
-ANNOTATIONS_DIR = ROOT_DIR / "annotations"
+DATA_DIR = Path("../data")
+ANNOTATIONS_DIR = DATA_DIR / "annotations"
 TARGET_SIZE = (240, 240)
 
 """--------------------------------------------------------------------
@@ -19,10 +19,10 @@ TARGET_SIZE = (240, 240)
 --------------------------------------------------------------------"""
 # Resizes all PNG images saved in ./data to a standard 240x240 size
 def resize_images(
-    root_dir: Path = ROOT_DIR,
+    data_dir: Path = DATA_DIR,
     size: tuple[int, int]=TARGET_SIZE
 ) -> None:
-    for path in root_dir.rglob("*.png"):
+    for path in data_dir.rglob("*.png"):
         if not path.is_file():
             continue
 
@@ -34,12 +34,12 @@ def resize_images(
             temp_path = path.with_suffix(".tmp.png")
             resized.save(temp_path, format="PNG", optimize=True)
         temp_path.replace(path)
-    print(f"All png images under {ROOT_DIR} are"
+    print(f"All png images under {DATA_DIR} are"
           f"resized to {TARGET_SIZE[0]}x{TARGET_SIZE[1]}")
 
 # Renames all images to unique random IDs and generates annotations
 # that are used for PyTorch Dataset object wrapper
-def rename_and_index(data_dir: Path = ROOT_DIR) -> list[dict[str, str]]:
+def rename_and_index(data_dir: Path = DATA_DIR) -> None:
     class_dirs = sorted(
         p for p in data_dir.iterdir()
         if p.is_dir() and p.name != "annotations"
@@ -108,5 +108,5 @@ def rename_and_index(data_dir: Path = ROOT_DIR) -> list[dict[str, str]]:
 
 
 if __name__ == "__main__":
-    # resize_images(ROOT_DIR)
+    resize_images()
     rename_and_index()
